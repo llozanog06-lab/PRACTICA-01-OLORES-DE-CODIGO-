@@ -9,7 +9,7 @@ public class Facturador{
 	};
 
 	//Actuaciones realizadas indicando el concierto ofrecido y audiencias obtenidas.
-	static Integer[][] actuaciones = {{0, 2000}, {2, 1200}, {0, 950}, {3, 1140},};
+	static Integer[][] actuaciones = {{0, 2000}, {2, 1200}, {0, 3500}, {3, 1140}, {1, 950}};
 
 	static String cliente = "Ayuntamiento de Badajoz";
 
@@ -30,7 +30,7 @@ public class Facturador{
 					if (actuaciones[i][1] > 500)
 						importeActuacion += 20 * (actuaciones[i][1] - 500);
 					break;
-				case "rock":
+				case "pop":
 					importeActuacion = 3000d;
 					if (actuaciones[i][1] > 1000)
 						importeActuacion += 30 * (actuaciones[i][1] - 1000);
