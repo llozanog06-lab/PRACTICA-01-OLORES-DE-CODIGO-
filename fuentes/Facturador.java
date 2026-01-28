@@ -26,10 +26,7 @@ public class Facturador{
 			String tipo = repertorio[iConcierto][1];
 			Integer asistentes = actuaciones[i][1];
 			totalFactura += calcularImporteActuacion(tipo, asistentes);
-
-			creditos += Math.max(actuaciones[i][1] - 500, 0);
-			if (repertorio[iConcierto][1].equals("heavy"))
-				creditos += actuaciones[i][1] / 5;
+			creditos += calcularCreditos(tipo, asistentes);
 
 			System.out.println("\tConcierto: " + repertorio[iConcierto][0]);
 			System.out.println("\t\tAsistentes: " + actuaciones[i][1]);
@@ -57,5 +54,15 @@ public class Facturador{
 					throw new Exception("Tipo de concierto desconocido.");
 			}
             return importeActuacion;
+	}
+
+	public static Integer calcularCreditos (String tipo, Integer asistentes)throws Exception{
+		
+		Integer creditos = 0;
+		
+		creditos += Math.max(asistentes - 500, 0);
+			if (tipo.equals("heavy"))
+				creditos += asistentes / 5;
+			return creditos;
 	}
 }
