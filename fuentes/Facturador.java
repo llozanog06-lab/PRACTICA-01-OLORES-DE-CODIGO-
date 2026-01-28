@@ -12,7 +12,7 @@ public class Facturador{
 	static Integer[][] actuaciones = {{0, 2000}, {2, 1200}, {0, 950}, {3, 1140}};
 
 	static String cliente = "Ayuntamiento de Badajoz";
-
+	
 	public static void main(String[] args) throws Exception{
 		Double totalFactura = 0d;
 		Integer creditos = 0;
@@ -22,24 +22,10 @@ public class Facturador{
 
 		for(int i = 0; i < actuaciones.length; i++){
 			Integer iConcierto = actuaciones[i][0];
-			Double importeActuacion = 0d;
-
-			switch (repertorio[iConcierto][1]){
-				case "heavy":
-					importeActuacion = 4000d;
-					if (actuaciones[i][1] > 500)
-						importeActuacion += 20 * (actuaciones[i][1] - 500);
-					break;
-				case "rock":
-					importeActuacion = 3000d;
-					if (actuaciones[i][1] > 1000)
-						importeActuacion += 30 * (actuaciones[i][1] - 1000);
-					break;
-				default:
-					throw new Exception("Tipo de concierto desconocido.");
-			}
 			
-			totalFactura += importeActuacion;
+			String tipo = repertorio[iConcierto][1];
+			Integer asistentes = actuaciones[i][1];
+			totalFactura += calcularImporteActuacion(tipo, asistentes);
 
 			creditos += Math.max(actuaciones[i][1] - 500, 0);
 			if (repertorio[iConcierto][1].equals("heavy"))
@@ -53,5 +39,23 @@ public class Facturador{
 		System.out.printf("TOTAL FACTURA: %.2f euros\n", totalFactura * 1.21);
 		System.out.println("Créditos obtenidos: " + creditos);
 
+	}
+	public static Double calcularImporteActuacion(String tipo, Integer asistentes) throws Exception{
+		Double importeActuacion = 0d;
+		switch (tipo){
+				case "heavy":
+					importeActuacion = 4000d;
+					if (asistentes > 500)
+						importeActuacion += 20 * (asistentes - 500);
+					break;
+				case "rock":
+					importeActuacion = 3000d;
+					if (asistentes > 1000)
+						importeActuacion += 30 * (asistentes - 1000);
+					break;
+				default:
+					throw new Exception("Tipo de concierto desconocido.");
+			}
+            return importeActuacion;
 	}
 }
