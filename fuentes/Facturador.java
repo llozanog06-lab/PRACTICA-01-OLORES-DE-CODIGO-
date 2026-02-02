@@ -1,5 +1,15 @@
 public class Facturador{
 
+	private static final Double PORCENTAJE_IVA = 0.21;
+	private static final Double IMPORTE_ACTUACION_ROCK = 3000d;
+	private static final Double IMPORTE_ACTUACION_HEAVY = 4000d;
+	private static final Integer PLUS_IMPORTE_HEAVY = 20;
+	private static final Integer PLUS_IMPORTE_ROCK = 30;
+	private static final Integer IMPORTE_ASISTENTES_HEAVY = 500;
+	private static final Integer IMPORTE_ASISTENTES_ROCK = 1000;
+	private static final Integer OBTENCION_CUPONES_HEAVY = 5;
+	
+
 	//Repertorio de conciertos del grupo
 	static String[][] repertorio = {
 		 {"Tributo Robe", "heavy"}
@@ -32,8 +42,8 @@ public class Facturador{
 			System.out.println("\t\tAsistentes: " + actuaciones[i][1]);
 		}
 		System.out.println("BASE IMPONIBLE: " + totalFactura + " euros");
-		System.out.printf("IVA (21%%): %.2f euros\n", totalFactura * 0.21);
-		System.out.printf("TOTAL FACTURA: %.2f euros\n", totalFactura * 1.21);
+		System.out.printf("IVA (21%%): %.2f euros\n", totalFactura * PORCENTAJE_IVA);
+		System.out.printf("TOTAL FACTURA: %.2f euros\n", totalFactura * (1 + PORCENTAJE_IVA));
 		System.out.println("Créditos obtenidos: " + creditos);
 
 	}
@@ -41,14 +51,14 @@ public class Facturador{
 		Double importeActuacion = 0d;
 		switch (tipo){
 				case "heavy":
-					importeActuacion = 4000d;
-					if (asistentes > 500)
-						importeActuacion += 20 * (asistentes - 500);
+					importeActuacion = IMPORTE_ACTUACION_HEAVY;
+					if (asistentes > IMPORTE_ASISTENTES_HEAVY)
+						importeActuacion += PLUS_IMPORTE_HEAVY * (asistentes - IMPORTE_ASISTENTES_HEAVY);
 					break;
 				case "rock":
-					importeActuacion = 3000d;
-					if (asistentes > 1000)
-						importeActuacion += 30 * (asistentes - 1000);
+					importeActuacion = IMPORTE_ACTUACION_ROCK;
+					if (asistentes > IMPORTE_ASISTENTES_ROCK)
+						importeActuacion += PLUS_IMPORTE_ROCK * (asistentes - IMPORTE_ASISTENTES_ROCK);
 					break;
 				default:
 					throw new Exception("Tipo de concierto desconocido.");
@@ -60,9 +70,9 @@ public class Facturador{
 		
 		Integer creditos = 0;
 		
-		creditos += Math.max(asistentes - 500, 0);
+		creditos += Math.max(asistentes - IMPORTE_ASISTENTES_HEAVY, 0);
 			if (tipo.equals("heavy"))
-				creditos += asistentes / 5;
+				creditos += asistentes / OBTENCION_CUPONES_HEAVY;
 			return creditos;
 	}
 }
