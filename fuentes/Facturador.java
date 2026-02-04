@@ -8,6 +8,8 @@ public class Facturador{
 	private static final Integer IMPORTE_ASISTENTES_HEAVY = 500;
 	private static final Integer IMPORTE_ASISTENTES_ROCK = 1000;
 	private static final Integer OBTENCION_CUPONES_HEAVY = 5;
+
+	private enum TipoConcierto {HEAVY, ROCK};
 	
 
 	//Repertorio de conciertos del grupo
@@ -49,13 +51,14 @@ public class Facturador{
 	}
 	public static Double calcularImporteActuacion(String tipo, Integer asistentes) throws Exception{
 		Double importeActuacion = 0d;
-		switch (tipo){
-				case "heavy":
+		TipoConcierto tipoConcierto = TipoConcierto.valueOf(tipo.trim().toUpperCase());
+		switch (tipoConcierto){
+				case TipoConcierto.HEAVY:
 					importeActuacion = IMPORTE_ACTUACION_HEAVY;
 					if (asistentes > IMPORTE_ASISTENTES_HEAVY)
 						importeActuacion += PLUS_IMPORTE_HEAVY * (asistentes - IMPORTE_ASISTENTES_HEAVY);
 					break;
-				case "rock":
+				case TipoConcierto.ROCK:
 					importeActuacion = IMPORTE_ACTUACION_ROCK;
 					if (asistentes > IMPORTE_ASISTENTES_ROCK)
 						importeActuacion += PLUS_IMPORTE_ROCK * (asistentes - IMPORTE_ASISTENTES_ROCK);
