@@ -1,3 +1,7 @@
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Facturador{
 
 	private static final Double PORCENTAJE_IVA = 0.21;
@@ -21,7 +25,7 @@ public class Facturador{
 	};
 
 	//Actuaciones realizadas indicando el concierto ofrecido y audiencias obtenidas.
-	static Integer[][] actuacionesRealizadas = {{0, 2000}, {2, 1200}, {0, 950}, {3, 1140}};
+	static Integer[][] datosActuaciones = {{0, 2000}, {2, 1200}, {0, 950}, {3, 1140}};
 
 	static String cliente = "Ayuntamiento de Badajoz";
 	
@@ -32,16 +36,20 @@ public class Facturador{
 		System.out.println("FACTURA DE ACTUACIONES");
 		System.out.println("Cliente: " + cliente);
 
-		for(int i = 0; i < actuacionesRealizadas.length; i++){
-			Integer indiceConcierto = actuacionesRealizadas[i][0];
-			
+		List<Actuacion> listaActuaciones = crearListaActuaciones(datosActuaciones);
+
+		for( Actuacion actuacion : listaActuaciones){
+
+			Integer indiceConcierto = actuacion.indiceConcierto();
+			Integer asistentes = actuacion.asistentes();
+
 			String tipo = conciertos[indiceConcierto][1];
-			Integer asistentes = actuacionesRealizadas[i][1];
+			
 			totalFactura += calcularImporteActuacion(tipo, asistentes);
 			creditos += calcularCreditos(tipo, asistentes);
 
 			System.out.println("\tConcierto: " + conciertos[indiceConcierto][0]);
-			System.out.println("\t\tAsistentes: " + actuacionesRealizadas[i][1]);
+			System.out.println("\t\tAsistentes: " + asistentes);
 		}
 		System.out.println("BASE IMPONIBLE: " + totalFactura + " euros");
 		System.out.printf("IVA (21%%): %.2f euros\n", totalFactura * PORCENTAJE_IVA);
@@ -69,6 +77,17 @@ public class Facturador{
             return importeActuacion;
 	}
 
+	public static List<Actuacion> crearListaActuaciones(Integer[][] datosActuaciones){
+		List<Actuacion> actuaciones = new ArrayList<>();
+		for( Integer[] datosActuacion : datosActuaciones){
+			Integer indiceConcierto = datosActuacion[0];
+			Integer asistentes = datosActuacion[1];
+			Actuacion actuacion = new Actuacion(indiceConcierto, asistentes);
+			actuaciones.add(actuacion);
+		}
+		return actuaciones;
+	}
+
 	public static Integer calcularCreditos (String tipo, Integer asistentes)throws Exception{
 		
 		Integer creditos = 0;
@@ -79,3 +98,4 @@ public class Facturador{
 			return creditos;
 	}
 }
+record Actuacion(Integer indiceConcierto, Integer asistentes){}
